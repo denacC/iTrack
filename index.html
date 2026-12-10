@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iTrack</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <button id="newTaskBtn" class="btn primary">New task</button>
+    </header>
+
+    <main class="board">
+        <section class="column" data-status="open">
+            <div class="column-header">
+                <span>Open</span>
+                <span class="count" data-count="open">0</span>
+            </div>
+            <div class="column-body" data-drop="open"></div>
+        </section>
+        <section class="column" data-status="progress">
+            <div class="column-header">
+                <span>In Progress</span>
+                <span class="count" data-count="progress">0</span>
+            </div>
+            <div class="column-body" data-drop="progress"></div>
+        </section>
+        <section class="column" data-status="done">
+            <div class="column-header">
+                <span>Done</span>
+                <span class="count" data-count="done">0</span>
+            </div>
+            <div class="column-body" data-drop="done"></div>
+        </section>
+    </main>
+
+    <footer class="overall">
+        <div class="overall-label">
+            <span>Overall progress</span>
+            <span id="overallPercent">0%</span>
+        </div>
+        <div class="progress big">
+            <div id="overallFill" class="progress-fill"></div>
+        </div>
+    </footer>
+
+    <div id="newTaskModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>New task</h2>
+                <button class="icon-btn" data-close>&times;</button>
+            </div>
+            <label class="field-label" for="taskTitleInput">Task name</label>
+            <input id="taskTitleInput" type="text" placeholder="Main task name" autocomplete="off">
+            <label class="field-label" for="subtaskInput">Subtasks (optional)</label>
+            <div class="inline">
+                <input id="subtaskInput" type="text" placeholder="Subtask name" autocomplete="off">
+                <button id="addSubtaskBtn" class="btn">Add</button>
+            </div>
+            <ul id="newSubtaskList" class="draft-list"></ul>
+            <div class="modal-actions">
+                <button class="btn" data-close>Cancel</button>
+                <button id="createTaskBtn" class="btn primary">Create</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="detailsModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <input id="detailsTitle" class="title-input" type="text">
+                <button class="icon-btn" data-close>&times;</button>
+            </div>
+            <div class="details-meta">
+                <span id="detailsStatus" class="badge"></span>
+                <span id="detailsPercent"></span>
+            </div>
+            <div class="progress">
+                <div id="detailsFill" class="progress-fill"></div>
+            </div>
+            <label id="mainDoneRow" class="check-row">
+                <input id="mainDoneCheck" type="checkbox">
+                <span>Mark task as done</span>
+            </label>
+            <ul id="detailsSubtasks" class="subtask-list"></ul>
+            <div class="inline">
+                <input id="detailsSubtaskInput" type="text" placeholder="Add subtask" autocomplete="off">
+                <button id="detailsAddSubtaskBtn" class="btn">Add</button>
+            </div>
+            <div class="modal-actions">
+                <button id="deleteTaskBtn" class="btn danger">Delete task</button>
+                <button class="btn primary" data-close>Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
